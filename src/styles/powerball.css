@@ -1,0 +1,1075 @@
+
+/* ========================================
+   CHRISTMAS JACKPOT - MAIN PAGE
+======================================== */
+
+.christmas-powerball {
+  --pb-gold: #edc76c;
+  --pb-cream: #fff0c5;
+  --pb-green: #092519;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 18px 22px;
+  border: 2px solid #bd984c;
+  border-radius: 22px;
+
+  color: var(--pb-cream);
+
+  background-color: #092519;
+  background-image:
+    linear-gradient(#04150a22, #04150a44),
+    url('../assets/slots/ChristmasSlotBackground.png');
+
+  background-size: cover;
+  background-position: center;
+
+  box-shadow:
+    inset 0 0 50px #0007,
+    0 8px 30px #0005;
+}
+
+.christmas-powerball * {
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   EXTRAVAGANT JACKPOT HEADER
+======================================== */
+
+.pb-header {
+  position: relative;
+  text-align: center;
+  padding: 0 0 4px;
+}
+
+.pb-title {
+  margin: 0;
+
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+
+  background: linear-gradient(
+    110deg,
+    #b27b25 0%,
+    #f3ce77 20%,
+    #fff8d6 35%,
+    #d5a044 48%,
+    #fff1b3 55%,
+    #fffbe2 60%,
+    #c18a2e 75%,
+    #f5d68b 100%
+  );
+
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  filter:
+    drop-shadow(0 2px 0 #754814)
+    drop-shadow(0 4px 5px #0009);
+
+  animation: pb-gold-shimmer 6s linear infinite;
+}
+
+.pb-jackpot {
+  margin: 2px 0 0;
+
+  font-family: Georgia, serif;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+
+  background: linear-gradient(
+    110deg,
+    #d4a448 0%,
+    #fff7ce 25%,
+    #ffe28b 40%,
+    #b78023 52%,
+    #fff9dc 65%,
+    #e2b54f 85%,
+    #d4a448 100%
+  );
+
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  filter:
+    drop-shadow(0 3px 0 #81500e)
+    drop-shadow(0 0 16px #f4ca6355);
+
+  animation: pb-gold-shimmer 5s linear infinite;
+}
+
+@keyframes pb-gold-shimmer {
+  from {
+    background-position: 200% center;
+  }
+
+  to {
+    background-position: -50% center;
+  }
+}
+
+.pb-title-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.pb-title-decoration span {
+  width: 65px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f5d68b,
+    transparent
+  );
+}
+
+.pb-title-decoration i {
+  width: 8px;
+  height: 8px;
+  background: #ffe6a1;
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px #ffdc75;
+}
+
+.pb-gold-divider {
+  width: 85%;
+  height: 1px;
+  margin: 12px auto 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e7bc61,
+    transparent
+  );
+}
+
+
+/* ========================================
+   MAIN DASHBOARD LAYOUT
+======================================== */
+
+.pb-dashboard {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.5fr);
+
+  gap: 14px;
+  align-items: stretch;
+}
+
+.pb-draw-panel,
+.pb-number-panel {
+  min-width: 0;
+  padding: 16px;
+
+  border: 1px solid #bc984e;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    145deg,
+    #123b27e8,
+    #071d12ed
+  );
+
+  box-shadow:
+    inset 0 0 20px #0004,
+    0 4px 15px #0004;
+}
+
+
+/* ========================================
+   CHRISTMAS ORNAMENTS
+======================================== */
+
+.pb-ornament {
+  --ornament-size: 42px;
+
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--ornament-size);
+  height: var(--ornament-size);
+  flex-shrink: 0;
+
+  border: 1px solid #73927d;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #3b6a50,
+    #1b412d 55%,
+    #0b2115 100%
+  );
+
+  color: #d9e7dc;
+
+  box-shadow:
+    inset 0 -4px 7px #0005,
+    0 3px 5px #0005;
+}
+
+/* Metallic ornament cap */
+
+.pb-ornament::before {
+  content: '';
+
+  position: absolute;
+  top: -6px;
+  left: 50%;
+
+  width: 32%;
+  height: 8px;
+
+  transform: translateX(-50%);
+
+  border: 1px solid #d9b569;
+  border-radius: 3px 3px 0 0;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #ad7a2c 0px,
+    #f3d68c 3px,
+    #d2a24c 5px
+  );
+}
+
+/* Engraved inner ring */
+
+.pb-ornament::after {
+  content: '';
+
+  position: absolute;
+  inset: 3px;
+
+  border: 1px solid #ffffff22;
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.pb-ornament-number {
+  position: relative;
+  z-index: 1;
+
+  font-family: Arial, sans-serif;
+  font-size: calc(var(--ornament-size) * 0.46);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+
+/* ========================================
+   MATCHED GOLD ORNAMENTS
+======================================== */
+
+.pb-ornament-hit {
+  border-color: #ffe6a1;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff4c4 0%,
+    #f5d77e 25%,
+    #d6a23e 60%,
+    #a56b16 85%,
+    #80500e 100%
+  );
+
+  color: #382004;
+
+  box-shadow:
+    inset 0 -3px 8px #88530b55,
+    0 0 10px #eec55c44,
+    0 3px 5px #0005;
+}
+
+.pb-ornament-hit::after {
+  border-color: #fff3c477;
+}
+
+
+/* Latest drawn number */
+
+.pb-ornament-latest {
+  border-color: #fff9d6;
+
+  box-shadow:
+    0 0 0 2px #fff0b5,
+    0 0 12px #ffcf55;
+
+  animation: pb-latest-hit 0.65s ease-in-out 3;
+}
+
+@keyframes pb-latest-hit {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+    filter: brightness(1.35);
+  }
+}
+
+
+/* ========================================
+   DRAWING MACHINE PANEL
+======================================== */
+
+.pb-draw-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pb-draw-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 12px;
+
+  margin-bottom: 16px;
+}
+
+.pb-machine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pb-cage {
+  position: relative;
+
+  width: 142px;
+  height: 142px;
+  padding: 6px;
+
+  border: 4px solid #e5bd64;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff25,
+    #ffffff05 50%,
+    #00000044
+  );
+
+  box-shadow:
+    inset 0 0 15px #e5bd6455,
+    0 0 20px #e5bd6433,
+    0 5px 15px #0007;
+}
+
+.pb-cage-glass {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.pb-cage-ball {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(calc(var(--i) * 40deg))
+    translateY(-42px)
+    rotate(calc(var(--i) * -40deg));
+}
+
+.pb-cage-ball .pb-ornament {
+  --ornament-size: 25px;
+}
+
+.pb-cage-ball .pb-ornament::before {
+  top: -4px;
+  height: 5px;
+}
+
+.pb-rolling .pb-cage-glass {
+  animation: pb-roll var(--draw-duration)
+    cubic-bezier(.3, .6, .4, 1);
+}
+
+@keyframes pb-roll {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(1080deg);
+  }
+}
+
+.pb-cage-base {
+  width: 105px;
+  height: 15px;
+
+  border: 1px solid #e7c373;
+  border-radius: 3px 3px 8px 8px;
+
+  background: linear-gradient(
+    #ffe2a0,
+    #a46a1b,
+    #e5b657
+  );
+
+  box-shadow: 0 5px 12px #0008;
+}
+
+
+/* ========================================
+   LATEST DRAWN NUMBER
+======================================== */
+
+.pb-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.pb-result-label {
+  color: #f2d68e;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.pb-ornament-large {
+  --ornament-size: 110px;
+
+  border-width: 3px;
+
+  box-shadow:
+    inset 0 -8px 16px #81500d66,
+    0 0 25px #f7cc6255,
+    0 8px 18px #0006;
+}
+
+.pb-ornament-large::before {
+  top: -12px;
+  height: 15px;
+  border-radius: 4px 4px 0 0;
+}
+
+.pb-ornament-large::after {
+  inset: 7px;
+}
+
+.pb-ornament-large .pb-ornament-number {
+  font-size: 52px;
+}
+
+.pb-result-ornament {
+  animation: pb-reveal 0.45s ease-out;
+}
+
+@keyframes pb-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.pb-result-waiting {
+  animation: pb-waiting 0.7s infinite alternate;
+}
+
+@keyframes pb-waiting {
+  from {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+
+/* ========================================
+   DRAW BUTTON
+======================================== */
+
+.pb-controls {
+  text-align: center;
+}
+
+.christmas-powerball .pb-button {
+  width: 100%;
+  min-height: 46px;
+
+  padding: 12px 16px;
+
+  border: 2px solid #e8be61;
+  border-radius: 30px;
+
+  background: linear-gradient(
+    #dc3941,
+    #a30d1c 50%,
+    #720912
+  );
+
+  color: #fff0c5;
+
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  text-shadow: 0 2px 3px #490000;
+
+  box-shadow:
+    inset 0 2px 4px #ffffff44,
+    0 4px 0 #77501b,
+    0 0 16px #d7a84144;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+
+.pb-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+.pb-button:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.pb-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.pb-rule {
+  margin: 12px 0 0;
+  color: #c9c5ac;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+
+/* ========================================
+   PERMANENT NUMBER BOARD
+======================================== */
+
+.pb-number-panel {
+  container-type: inline-size;
+}
+
+.pb-board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 14px;
+}
+
+.pb-board-header h3 {
+  margin: 0;
+
+  color: #ffe5a3;
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+}
+
+.pb-draw-count {
+  color: #e8cc8d;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.pb-number-board {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+
+  justify-items: center;
+
+  column-gap: 5px;
+  row-gap: 12px;
+
+  padding-top: 5px;
+}
+
+.pb-number-board .pb-ornament {
+  --ornament-size: clamp(22px, 8cqw, 42px);
+}
+
+.pb-progress-track {
+  height: 5px;
+  margin-top: 14px;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+  background: #0007;
+}
+
+.pb-progress-fill {
+  height: 100%;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #b9852c,
+    #ffe5a1
+  );
+
+  transition: width 0.4s ease;
+}
+
+
+/* ========================================
+   PLAYER TICKETS
+======================================== */
+
+.pb-tickets-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 2px;
+}
+
+.pb-tickets-heading h3 {
+  margin: 0;
+
+  color: #f5d995;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.pb-tickets-heading > span {
+  color: #d2bc83;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.pb-tickets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.pb-ticket {
+  container-type: inline-size;
+
+  position: relative;
+  min-width: 0;
+  padding: 12px;
+
+  border: 1px solid #a88a47;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    145deg,
+    #1c3d29f5,
+    #0b2316f5
+  );
+
+  box-shadow: 0 4px 12px #0004;
+
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.pb-ticket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-bottom: 14px;
+}
+
+.pb-ticket-header h3 {
+  min-width: 0;
+  margin: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: #fff0c5;
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+}
+
+.pb-ticket-header strong {
+  color: #f5d995;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+.pb-ticket-numbers {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+
+  gap: 3px;
+  justify-items: center;
+}
+
+.pb-ticket-numbers .pb-ornament {
+  --ornament-size: clamp(18px, 10.5cqw, 36px);
+}
+
+.pb-ticket-numbers .pb-ornament::before {
+  top: -5px;
+  height: 6px;
+}
+
+.pb-ticket-progress {
+  height: 4px;
+  margin-top: 12px;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+  background: #0007;
+}
+
+.pb-ticket-progress > div {
+  height: 100%;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #b9852c,
+    #ffe5a1
+  );
+
+  transition: width 0.4s ease;
+}
+
+
+/* Reserved space prevents layout shifts */
+
+.pb-ticket-status {
+  min-height: 12px;
+  margin-top: 6px;
+
+  color: #ffe095;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+
+/* ========================================
+   ONE NUMBER AWAY
+======================================== */
+
+.pb-ticket-close {
+  border-color: #ffdc75;
+
+  background: linear-gradient(
+    145deg,
+    #3b4726,
+    #172e1c
+  );
+
+  animation: pb-ticket-glow 1.2s infinite alternate;
+}
+
+@keyframes pb-ticket-glow {
+  from {
+    box-shadow: 0 0 5px #ffd05b33;
+  }
+
+  to {
+    box-shadow: 0 0 18px #ffd05b88;
+  }
+}
+
+.pb-ticket-complete {
+  border-color: #ffe19a;
+
+  background: linear-gradient(
+    145deg,
+    #665020,
+    #263a1c
+  );
+
+  box-shadow: 0 0 25px #eac35c66;
+}
+
+
+/* ========================================
+   WINNER AND TIEBREAKER
+======================================== */
+
+.pb-winner {
+  margin-bottom: 12px;
+
+  color: #ffe4a0;
+  text-align: center;
+
+  text-shadow: 0 0 15px #d6a43f66;
+}
+
+.pb-winner small {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+}
+
+.pb-winner h3 {
+  margin: 4px 0;
+
+  font-family: Georgia, serif;
+  font-size: 1.7rem;
+}
+
+.pb-winner strong {
+  display: block;
+  font-size: 2rem;
+}
+
+.pb-showdown {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  margin-bottom: 12px;
+
+  color: #ffe4a0;
+  text-align: center;
+}
+
+.pb-showdown strong {
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+}
+
+.pb-showdown span {
+  font-size: 0.85rem;
+}
+
+
+/* ========================================
+   GOLDEN BACKGROUND SPARKLES
+======================================== */
+
+.pb-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pb-sparkles span {
+  position: absolute;
+
+  top: var(--sparkle-y);
+  left: var(--sparkle-x);
+
+  width: var(--sparkle-size);
+  height: var(--sparkle-size);
+
+  border-radius: 50%;
+  background: #fff0b0;
+
+  box-shadow: 0 0 12px 3px #ffc85a;
+
+  animation: pb-twinkle 3s infinite;
+  animation-delay: var(--sparkle-delay);
+}
+
+@keyframes pb-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.3);
+  }
+}
+
+
+/* ========================================
+   COMPACT LAPTOP DISPLAY
+======================================== */
+
+@media (min-width: 1000px) and (max-height: 850px) {
+  .christmas-powerball {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .pb-title {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .pb-jackpot {
+    font-size: clamp(3rem, 4.5vw, 4rem);
+  }
+
+  .pb-draw-panel,
+  .pb-number-panel {
+    padding: 12px;
+  }
+
+  .pb-number-board {
+    row-gap: 9px;
+  }
+
+  .pb-number-board .pb-ornament {
+    --ornament-size: clamp(22px, 8cqw, 32px);
+  }
+
+  .pb-ticket {
+    padding: 10px;
+  }
+
+  .pb-ticket-header {
+    margin-bottom: 10px;
+  }
+
+  .pb-ticket-numbers .pb-ornament {
+    --ornament-size: clamp(18px, 10.5cqw, 30px);
+  }
+
+  .pb-tickets {
+    gap: 8px;
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE LAYOUT
+======================================== */
+
+@media (max-width: 1100px) {
+  .pb-tickets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .pb-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .pb-draw-area {
+    max-width: 380px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .pb-controls {
+    max-width: 380px;
+    width: 100%;
+    margin: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .christmas-powerball {
+    padding: 12px;
+  }
+
+  .pb-tickets {
+    grid-template-columns: 1fr;
+  }
+
+  .pb-number-panel {
+    padding: 12px 8px;
+  }
+
+  .pb-number-board {
+    column-gap: 2px;
+  }
+
+  .pb-board-header h3 {
+    font-size: 1rem;
+  }
+
+  .pb-draw-count {
+    font-size: 0.65rem;
+  }
+
+  .pb-ticket-numbers .pb-ornament {
+    --ornament-size: clamp(20px, 10.5cqw, 34px);
+  }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-title,
+  .pb-jackpot,
+  .pb-sparkles span,
+  .pb-result-ornament,
+  .pb-ticket-close,
+  .pb-ornament-latest,
+  .pb-rolling .pb-cage-glass {
+    animation: none;
+  }
+}

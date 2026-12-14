@@ -1,0 +1,882 @@
+
+/* ========================================
+   CHRISTMAS REGISTRATION
+======================================== */
+
+.christmas-registration {
+  --reg-gold: #edc76c;
+  --reg-cream: #fff0c5;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 1fr);
+
+  align-items: start;
+  gap: 18px;
+  padding: 20px;
+
+  border: 2px solid #bd984c;
+  border-radius: 22px;
+
+  color: var(--reg-cream);
+
+  background-color: #092519;
+  background-image:
+    linear-gradient(#04150a22, #04150a44),
+    url('../assets/slots/ChristmasSlotBackground.png');
+
+  background-size: cover;
+  background-position: center;
+
+  box-shadow:
+    inset 0 0 50px #0007,
+    0 8px 30px #0005;
+}
+
+.christmas-registration * {
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   REGISTRATION PANELS
+======================================== */
+
+.christmas-registration .reg-panel {
+  container-type: inline-size;
+
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+
+  border: 1px solid #bc984e;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    145deg,
+    #123b27ed,
+    #071d12f2
+  );
+
+  box-shadow:
+    inset 0 0 20px #0004,
+    0 4px 15px #0004;
+}
+
+.reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+
+/* ========================================
+   INPUT FIELDS
+======================================== */
+
+.reg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin: 0;
+}
+
+.reg-field > span {
+  color: #ffe4a0;
+
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.christmas-registration .reg-field input,
+.christmas-registration .reg-field select {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px;
+
+  border: 1px solid #a88a47;
+  border-radius: 8px;
+
+  outline: none;
+
+  background: #071e14;
+  color: #fff0c5;
+
+  font-size: 1rem;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.christmas-registration .reg-field input:focus,
+.christmas-registration .reg-field select:focus {
+  border-color: #ffe29a;
+
+  box-shadow: 0 0 12px #edc76c44;
+}
+
+.reg-field input::placeholder {
+  color: #b9b29a;
+}
+
+
+/* ========================================
+   NUMBER SELECTION HEADER
+======================================== */
+
+.reg-selection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reg-selection-count {
+  color: #e5d3a3;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.reg-count-complete {
+  color: #ffe5a1;
+
+  text-shadow: 0 0 12px #ffce5577;
+}
+
+.reg-selection-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.christmas-registration .reg-quiet {
+  margin: 0;
+  padding: 8px 15px;
+
+  border: 1px solid #9f8950;
+  border-radius: 20px;
+
+  background: #183a28;
+  color: #e9d5a3;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.christmas-registration .reg-lucky-pick {
+  border-color: #d9b569;
+  color: #ffe6a1;
+}
+
+.reg-quiet:hover {
+  border-color: #ffe5a1;
+  background: #2c5135;
+
+  box-shadow: 0 0 10px #eac35c33;
+}
+
+
+/* ========================================
+   NUMBER BOARD
+======================================== */
+
+.reg-number-board {
+  display: grid;
+
+  grid-template-columns:
+    repeat(10, minmax(0, 1fr));
+
+  justify-items: center;
+
+  column-gap: 4px;
+  row-gap: 16px;
+
+  padding: 10px 0 4px;
+}
+
+
+/* ========================================
+   CHRISTMAS ORNAMENTS
+======================================== */
+
+.christmas-registration .reg-ornament {
+  --ornament-size: clamp(23px, 8.3cqw, 48px);
+
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--ornament-size);
+  height: var(--ornament-size);
+
+  flex-shrink: 0;
+
+  margin: 0;
+  padding: 0;
+
+  border: 1px solid #73927d;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #3b6a50,
+    #1b412d 55%,
+    #0b2115 100%
+  );
+
+  color: #e0e9df;
+
+  box-shadow:
+    inset 0 -4px 7px #0005,
+    0 3px 5px #0005;
+
+  transition:
+    transform 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s,
+    filter 0.18s;
+}
+
+button.reg-ornament {
+  cursor: pointer;
+}
+
+/* Metallic ornament cap */
+
+.reg-ornament::before {
+  content: '';
+
+  position: absolute;
+
+  top: -6px;
+  left: 50%;
+
+  width: 32%;
+  height: 8px;
+
+  transform: translateX(-50%);
+
+  border: 1px solid #d9b569;
+  border-radius: 3px 3px 0 0;
+
+  background: repeating-linear-gradient(
+    90deg,
+    #ad7a2c 0px,
+    #f3d68c 3px,
+    #d2a24c 5px
+  );
+}
+
+/* Engraved inner ring */
+
+.reg-ornament::after {
+  content: '';
+
+  position: absolute;
+  inset: 3px;
+
+  border: 1px solid #ffffff22;
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.reg-ornament > span {
+  position: relative;
+  z-index: 1;
+
+  font-family: Arial, sans-serif;
+  font-size: calc(var(--ornament-size) * 0.46);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+
+  line-height: 1;
+}
+
+
+/* ========================================
+   SELECTED GOLD ORNAMENTS
+======================================== */
+
+.christmas-registration .reg-ornament-selected {
+  border-color: #ffe6a1;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff4c4 0%,
+    #f5d77e 25%,
+    #d6a23e 60%,
+    #a56b16 85%,
+    #80500e 100%
+  );
+
+  color: #382004;
+
+  box-shadow:
+    inset 0 -3px 8px #88530b55,
+    0 0 12px #eec55c66,
+    0 3px 5px #0005;
+}
+
+.reg-ornament-selected::after {
+  border-color: #fff3c477;
+}
+
+button.reg-ornament-selected {
+  animation: reg-number-pop 0.3s ease-out;
+}
+
+@keyframes reg-number-pop {
+  0% {
+    transform: scale(0.95);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+button.reg-ornament:hover:not(:disabled) {
+  transform: translateY(-3px);
+
+  border-color: #ffe6a1;
+
+  filter: brightness(1.2);
+
+  box-shadow: 0 0 15px #eec55c66;
+}
+
+button.reg-ornament:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+button.reg-ornament:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.reg-ornament:focus-visible {
+  outline: 2px solid #fff0b5;
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   SELECTION PROGRESS BAR
+======================================== */
+
+.reg-progress {
+  height: 6px;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  background: #0007;
+
+  box-shadow: inset 0 1px 3px #0005;
+}
+
+.reg-progress-fill {
+  height: 100%;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #b9852c,
+    #e7be61,
+    #ffe5a1
+  );
+
+  box-shadow: 0 0 12px #eec55c66;
+
+  transition: width 0.3s ease;
+}
+
+
+/* ========================================
+   RED AND GOLD PRIMARY BUTTONS
+======================================== */
+
+.christmas-registration .reg-primary {
+  width: 100%;
+  min-height: 46px;
+
+  margin: 0;
+  padding: 12px 18px;
+
+  border: 2px solid #e8be61;
+  border-radius: 30px;
+
+  background: linear-gradient(
+    #dc3941,
+    #a30d1c 50%,
+    #720912
+  );
+
+  color: #fff0c5;
+
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+
+  text-shadow: 0 2px 3px #490000;
+
+  box-shadow:
+    inset 0 2px 4px #ffffff44,
+    0 4px 0 #77501b,
+    0 0 16px #d7a84133;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    filter 0.2s,
+    box-shadow 0.2s;
+}
+
+.reg-primary:hover {
+  transform: translateY(-2px);
+
+  filter: brightness(1.15);
+
+  box-shadow:
+    0 4px 0 #77501b,
+    0 0 22px #d7a84166;
+}
+
+.reg-primary:active {
+  transform: translateY(2px);
+}
+
+
+/* ========================================
+   GUEST LIST
+======================================== */
+
+.reg-guest-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.reg-guest-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reg-guest-header h2 {
+  margin: 0;
+
+  font-family: Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 800;
+
+  background: linear-gradient(
+    110deg,
+    #c18a2e,
+    #ffe29a,
+    #fff8d6,
+    #d5a044,
+    #ffe29a
+  );
+
+  background-size: 250% 100%;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+
+  filter: drop-shadow(0 2px 2px #0007);
+
+  animation: reg-gold-shimmer 6s linear infinite;
+}
+
+@keyframes reg-gold-shimmer {
+  from {
+    background-position: 200% center;
+  }
+
+  to {
+    background-position: -50% center;
+  }
+}
+
+.reg-guest-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid #ffe6a1;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff4c4,
+    #e3b650,
+    #9d6417
+  );
+
+  color: #382004;
+
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+
+  box-shadow: 0 0 12px #eec55c44;
+}
+
+.reg-gold-divider {
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e7bc61,
+    transparent
+  );
+}
+
+.reg-guest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  max-height: 440px;
+  overflow-y: auto;
+
+  padding: 2px 5px 4px 2px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #a88a47 #0a2417;
+}
+
+.reg-empty {
+  margin: 20px 0;
+
+  color: #bcbda8;
+
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+
+/* ========================================
+   REGISTERED PLAYER TICKETS
+======================================== */
+
+.reg-ticket {
+  padding: 12px;
+
+  border: 1px solid #a88a47;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    145deg,
+    #23472ff5,
+    #0b2316f5
+  );
+
+  box-shadow: 0 3px 8px #0004;
+
+  animation: reg-ticket-reveal 0.4s ease-out;
+}
+
+@keyframes reg-ticket-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reg-ticket-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 13px;
+}
+
+.reg-ticket-header strong {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+
+  color: #fff0c5;
+
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+}
+
+.christmas-registration .reg-remove {
+  flex-shrink: 0;
+
+  margin: 0;
+  padding: 4px 8px;
+
+  border: 1px solid transparent;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #d2bfa0;
+
+  font-size: 0.75rem;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.reg-remove:hover {
+  border-color: #b75454;
+
+  background: #7a192a55;
+  color: #ffc1c1;
+}
+
+.reg-ticket-numbers {
+  display: grid;
+
+  grid-template-columns:
+    repeat(8, minmax(0, 1fr));
+
+  justify-items: center;
+  gap: 3px;
+}
+
+.christmas-registration .reg-ticket-ornament {
+  --ornament-size: clamp(19px, 9.5cqw, 35px);
+}
+
+.reg-ticket-ornament::before {
+  top: -5px;
+  height: 6px;
+}
+
+.reg-ticket-ornament::after {
+  inset: 2px;
+}
+
+
+/* ========================================
+   HOST SETTINGS
+======================================== */
+
+.reg-settings {
+  border: 1px solid #8f7947;
+  border-radius: 9px;
+
+  background: #0c281b;
+}
+
+.reg-settings summary {
+  padding: 12px 14px;
+
+  color: #dfca94;
+
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+
+  cursor: pointer;
+}
+
+.reg-settings summary:hover {
+  color: #fff0c5;
+}
+
+.reg-settings[open] summary {
+  border-bottom: 1px solid #8f794755;
+}
+
+.reg-settings-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 14px;
+}
+
+.reg-settings-content .reg-field > span {
+  font-size: 0.9rem;
+}
+
+
+/* ========================================
+   ANIMATED GOLDEN SPARKLES
+======================================== */
+
+.reg-sparkles {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.reg-sparkles span {
+  position: absolute;
+
+  top: var(--sparkle-y);
+  left: var(--sparkle-x);
+
+  width: var(--sparkle-size);
+  height: var(--sparkle-size);
+
+  border-radius: 50%;
+
+  background: #fff0b0;
+
+  box-shadow: 0 0 12px 3px #ffc85a;
+
+  animation: reg-twinkle 3s infinite;
+  animation-delay: var(--sparkle-delay);
+}
+
+@keyframes reg-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.3);
+  }
+}
+
+
+/* ========================================
+   COMPACT LAPTOP DISPLAY
+======================================== */
+
+@media (min-width: 850px) and (max-height: 850px) {
+  .christmas-registration {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .christmas-registration .reg-panel {
+    padding: 16px;
+  }
+
+  .reg-form {
+    gap: 14px;
+  }
+
+  .reg-number-board {
+    row-gap: 12px;
+  }
+
+  .christmas-registration .reg-ornament {
+    --ornament-size: clamp(23px, 8.3cqw, 40px);
+  }
+
+  .christmas-registration .reg-ticket-ornament {
+    --ornament-size: clamp(19px, 9.5cqw, 30px);
+  }
+
+  .reg-guest-list {
+    max-height: 350px;
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE LAYOUT
+======================================== */
+
+@media (max-width: 850px) {
+  .christmas-registration {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .reg-guest-list {
+    max-height: 440px;
+  }
+}
+
+@media (max-width: 480px) {
+  .christmas-registration .reg-panel {
+    padding: 12px;
+  }
+
+  .reg-number-board {
+    column-gap: 2px;
+    row-gap: 12px;
+  }
+
+  .christmas-registration .reg-ornament {
+    --ornament-size: clamp(20px, 8.3cqw, 32px);
+  }
+
+  .christmas-registration .reg-ticket-ornament {
+    --ornament-size: clamp(19px, 9.5cqw, 30px);
+  }
+
+  .christmas-registration .reg-quiet {
+    padding: 7px 10px;
+    font-size: 0.75rem;
+  }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .reg-sparkles span,
+  .reg-guest-header h2,
+  .reg-ticket,
+  button.reg-ornament-selected {
+    animation: none !important;
+  }
+
+  .reg-ornament,
+  .reg-progress-fill,
+  .reg-primary {
+    transition: none !important;
+  }
+}

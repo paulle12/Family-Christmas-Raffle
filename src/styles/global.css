@@ -1,0 +1,283 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #fff7e7;
+  background: #102b25;
+  font-size: 18px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+    ellipse at top,
+    #285748,
+    #102b25 65%
+  );
+}
+
+main {
+  max-width: 1280px;
+  margin: auto;
+  padding: 28px;
+  position: relative;
+}
+
+header,
+footer,
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+header,
+nav,
+article,
+footer,
+.error {
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  color: #ffdc87;
+  margin: 8px 0 20px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+small {
+  letter-spacing: 0.12em;
+  color: #e7c77f;
+}
+
+p {
+  line-height: 1.5;
+  color: #d6e2d9;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+nav span {
+  padding: 8px 14px;
+  border-radius: 20px;
+  color: #b9cfc4;
+}
+
+nav .active {
+  background: #e9c66d;
+  color: #182d24;
+  font-weight: 700;
+}
+
+/* ========================================
+   PANELS AND LAYOUT
+======================================== */
+
+article {
+  background: #173c33f5;
+  border: 1px solid #527366;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 12px 32px #0003;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ========================================
+   BUTTONS AND FORM CONTROLS
+======================================== */
+
+button,
+input,
+select {
+  font: inherit;
+  border-radius: 9px;
+}
+
+button {
+  cursor: pointer;
+  padding: 10px 16px;
+  border: 1px solid #759184;
+  background: #234b40;
+  color: inherit;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.2);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffdc87;
+  outline-offset: 2px;
+}
+
+.primary {
+  background: #b92e40;
+  border-color: #ef8991;
+  color: white;
+  font-weight: 750;
+  margin-top: 12px;
+}
+
+.quiet {
+  background: transparent;
+}
+
+.big {
+  font-size: 1.25rem;
+  padding: 16px 24px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  background: #102b25;
+  border: 1px solid #759184;
+  color: inherit;
+}
+
+/* ========================================
+   TICKETS AND NUMBER CHIPS
+======================================== */
+
+.ticket {
+  padding: 12px;
+  margin: 10px 0;
+  background: #102b25;
+  border-radius: 10px;
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.chips span {
+  min-width: 32px;
+  padding: 6px;
+  text-align: center;
+  border-radius: 20px;
+  background: #35594e;
+}
+
+.chips .hit {
+  background: #f1d17a;
+  color: #102b25;
+  font-weight: 800;
+}
+
+/* ========================================
+   ERROR MESSAGES
+======================================== */
+
+.error {
+  padding: 12px;
+  background: #762b37;
+  border-radius: 8px;
+  color: white;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+  margin-top: 24px;
+  font-size: 0.85rem;
+  color: #c3d4cb;
+}
+
+/* ========================================
+   SNOWFALL ANIMATION
+======================================== */
+
+.snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowfall span {
+  position: absolute;
+  top: -30px;
+  color: #fff;
+  opacity: 0.4;
+  animation: snow linear infinite;
+}
+
+@keyframes snow {
+  to {
+    transform: translate(50px, 110vh) rotate(180deg);
+  }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 760px) {
+  main {
+    padding: 14px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  article {
+    padding: 16px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}

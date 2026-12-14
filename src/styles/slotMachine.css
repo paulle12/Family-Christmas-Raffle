@@ -1,0 +1,643 @@
+
+/* ========================================
+   CHRISTMAS SLOTS - PAGE
+======================================== */
+
+.christmas-slots {
+  position: relative;
+  padding: 24px;
+  border-radius: 24px;
+  background-color: #071c10;
+  background-image: var(--slots-background);
+  background-size: cover;
+  background-position: center;
+  color: #fff1cb;
+}
+
+.slots-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.machine-column,
+.slots-sidebar {
+  min-width: 0;
+}
+
+.slots-event-label {
+  text-align: center;
+  color: #ffe2a0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+  text-shadow: 0 0 12px #e8ac49;
+}
+
+
+/* ========================================
+   MACHINE CABINET
+======================================== */
+
+.christmas-slots .machine {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1270 / 1160;
+  container-type: inline-size;
+  text-align: center;
+  isolation: isolate;
+}
+
+.cabinet-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 20px #0009);
+}
+
+.machine-marquee {
+  position: absolute;
+  top: 2%;
+  left: 12%;
+  width: 76%;
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  animation: marquee-glow 3s ease-in-out infinite;
+}
+
+@keyframes marquee-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px #ffc75b66);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 16px #ffc75baa);
+  }
+}
+
+
+/* ========================================
+   SLOT REELS
+======================================== */
+
+.christmas-slots .reels {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.christmas-slots .window {
+  position: absolute;
+  top: 35%;
+  width: 21%;
+  height: 29%;
+  overflow: hidden;
+  border-radius: 12%;
+  background: linear-gradient(
+    to bottom,
+    #bca078,
+    #fff4d9 18%,
+    #fff9eb 50%,
+    #fff4d9 82%,
+    #bca078
+  );
+}
+
+.christmas-slots .reel-0 {
+  left: 16.5%;
+}
+
+.christmas-slots .reel-1 {
+  left: 39.8%;
+}
+
+.christmas-slots .reel-2 {
+  left: 63.3%;
+}
+
+.christmas-slots .strip {
+  width: 100%;
+}
+
+.christmas-slots .symbol {
+  height: 8.83cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.christmas-slots .symbol img {
+  width: 85%;
+  height: 90%;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Correct excessive transparent image padding */
+
+.christmas-slots .slot-icon[data-symbol="boat"],
+.christmas-slots .slot-icon[data-symbol="kong-surprise"] {
+  transform: scale(4.5);
+}
+
+.christmas-slots .strip.spinning {
+  animation: spin-reel var(--duration)
+    cubic-bezier(.15, .65, .18, 1) forwards;
+}
+
+@keyframes spin-reel {
+  to {
+    transform: translateY(var(--distance));
+  }
+}
+
+
+/* ========================================
+   WINNING PAYLINE
+======================================== */
+
+.winning-payline {
+  position: absolute;
+  top: 49.5%;
+  left: 17%;
+  right: 16%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    #d62332 0,
+    #d62332 8px,
+    transparent 8px,
+    transparent 13px
+  );
+  pointer-events: none;
+}
+
+.machine-winner .winning-payline {
+  height: 3px;
+  background: #ffd45b;
+  box-shadow: 0 0 14px #ffcc00;
+  animation: payline-glow 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes payline-glow {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* ========================================
+   MACHINE STATUS
+======================================== */
+
+.machine-status {
+  position: absolute;
+  top: 67.5%;
+  left: 28%;
+  width: 44%;
+  height: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  color: #fff0bb;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(10px, 2.8cqw, 25px);
+  text-shadow: 0 2px 4px #000;
+}
+
+.machine-winner .machine-status {
+  color: #ffdf6b;
+  animation: winner-glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes winner-glow {
+  from {
+    text-shadow: 0 0 4px #ffbb33;
+  }
+
+  to {
+    text-shadow: 0 0 18px #ffcc55;
+  }
+}
+
+.machine-progress {
+  position: absolute;
+  top: 77%;
+  left: 20%;
+  width: 60%;
+  z-index: 5;
+  color: #ffe7aa;
+  font-weight: 700;
+  font-size: clamp(9px, 2cqw, 18px);
+  letter-spacing: 2px;
+}
+
+
+/* ========================================
+   SPIN BUTTON
+======================================== */
+
+.machine-controls {
+  position: absolute;
+  top: 81%;
+  left: 23%;
+  width: 54%;
+  height: 13%;
+  z-index: 6;
+}
+
+.christmas-slots .christmas-spin-button {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0 14%;
+  border: none;
+  background-color: transparent;
+  background-image: var(--spin-button);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  color: #fff0b6;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: clamp(12px, 3.5cqw, 32px);
+  font-weight: 900;
+  text-shadow: 0 2px 3px #620000;
+  transition: transform 0.2s, filter 0.2s;
+  animation: spin-button-glow 2s ease-in-out infinite;
+}
+
+.christmas-spin-button span {
+  position: relative;
+  top: 3%;
+}
+
+.christmas-spin-button:hover:not(:disabled) {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+.christmas-spin-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.christmas-spin-button:disabled {
+  cursor: wait;
+  animation: none;
+  filter: brightness(0.8);
+}
+
+@keyframes spin-button-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px #ffad3266);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 14px #ffad32bb);
+  }
+}
+
+
+/* ========================================
+   SPARKLES
+======================================== */
+
+.machine-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.machine-sparkles span {
+  position: absolute;
+  color: #fff3b0;
+  font-size: 26px;
+  text-shadow: 0 0 12px #ffcc55;
+  animation: christmas-twinkle 2.5s infinite;
+}
+
+.machine-sparkles span:nth-child(1) {
+  top: 12%;
+  left: 12%;
+}
+
+.machine-sparkles span:nth-child(2) {
+  top: 18%;
+  right: 10%;
+  animation-delay: 0.5s;
+}
+
+.machine-sparkles span:nth-child(3) {
+  top: 35%;
+  left: 8%;
+  animation-delay: 1s;
+}
+
+.machine-sparkles span:nth-child(4) {
+  top: 45%;
+  right: 7%;
+  animation-delay: 1.5s;
+}
+
+.machine-sparkles span:nth-child(5) {
+  bottom: 20%;
+  left: 9%;
+  animation-delay: 0.7s;
+}
+
+.machine-sparkles span:nth-child(6) {
+  bottom: 18%;
+  right: 10%;
+  animation-delay: 1.2s;
+}
+
+.machine-sparkles span:nth-child(7) {
+  top: 7%;
+  left: 35%;
+  animation-delay: 1.7s;
+}
+
+.machine-sparkles span:nth-child(8) {
+  top: 28%;
+  right: 22%;
+  animation-delay: 0.3s;
+}
+
+@keyframes christmas-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+
+/* ========================================
+   PAYTABLE
+======================================== */
+
+.slots-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Frame dimensions are independent of the payout content. */
+.christmas-slots .festive-paytable {
+  position: relative;
+  width: 100%;
+  aspect-ratio:  7 / 10;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+.festive-paytable::before {
+  content: '';
+  position: absolute;
+  inset: 9% 10% 8%;
+  background: linear-gradient(#12391e, #061b0d);
+  border-radius: 30px;
+  z-index: -2;
+}
+
+.festive-paytable::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--paytable-frame);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.paytable-garland {
+  position: absolute;
+  top: -2%;
+  left: 15%;
+  width: 70%;
+  pointer-events: none;
+}
+
+.christmas-slots .festive-paytable .slots-heading {
+  position: absolute;
+  top: 13%;
+  left: 12%;
+  right: 12%;
+  margin: 0;
+  text-align: center;
+  color: #ffe5a3;
+  font-family: Georgia, serif;
+  font-size: clamp(1.2rem, 9cqw, 2.5rem);
+  line-height: 1;
+  text-shadow: 0 3px 5px #000;
+}
+
+.festive-paytable .gold-divider {
+  display: none;
+}
+
+/* Adjust these four insets to match the artwork's green opening. */
+.christmas-slots .festive-paytable .paytable {
+  position: absolute;
+  inset: 27% 13% 19% 13%;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.christmas-slots .festive-paytable .paytable > .paytable-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 3px;
+  box-sizing: border-box;
+  gap: 6px;
+  border-bottom: 1px solid #c7a34e66;
+  transition: background 0.3s;
+}
+
+.christmas-slots .festive-paytable .paytable-row:last-child {
+  border-bottom: none;
+}
+
+.christmas-slots .festive-paytable .paytable-icons {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 0;
+  gap: 4px;
+}
+
+.christmas-slots .festive-paytable .paytable img {
+  width: clamp(16px, 9cqw, 44px);
+  height: 82%;
+  max-height: 44px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.christmas-slots .festive-paytable .paytable-row b {
+  color: #ffe4a1;
+  font-family: Georgia, serif;
+  font-size: clamp(0.85rem, 5.5cqw, 1.6rem);
+  line-height: 1;
+  margin: 0;
+  white-space: nowrap;
+  text-shadow: 0 2px 3px #000;
+}
+
+.christmas-slots .top-prize {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d9a33133,
+    transparent
+  );
+}
+
+.christmas-slots .winning-prize {
+  border-radius: 8px;
+  background: #e9bd3544;
+  box-shadow: 0 0 15px #ffca5555;
+  animation: winning-row 1s infinite alternate;
+}
+
+@keyframes winning-row {
+  from {
+    box-shadow: 0 0 4px #ffca5533;
+  }
+
+  to {
+    box-shadow: 0 0 20px #ffca5588;
+  }
+}
+
+
+/* ========================================
+   BANKER'S LEDGER
+======================================== */
+
+.festive-ledger {
+  padding: 18px 22px;
+  border: 2px solid #c69a42;
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    #153e25,
+    #071c10
+  );
+  box-shadow:
+    inset 0 0 20px #0006,
+    0 5px 20px #0005;
+}
+
+.ledger-heading {
+  margin: 0 0 18px;
+  padding: 12px 8px;
+  border: 2px solid #e4b65a;
+  border-radius: 8px;
+  background: linear-gradient(#a71c20, #5c080c);
+  color: #ffe6aa;
+  font-family: Georgia, serif;
+  text-align: center;
+  text-shadow: 0 2px 3px #000;
+}
+
+.ledger-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4px;
+  border-bottom: 1px solid #b58e3b55;
+}
+
+.ledger-entry b {
+  color: #ffe19a;
+}
+
+.empty-ledger,
+.ledger-reminder {
+  color: #d6c9a3;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.ledger-reminder {
+  margin-top: 18px;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+  .slots-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .christmas-slots {
+    padding: 12px;
+  }
+
+  .machine-column {
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+  }
+
+  .slots-sidebar {
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .machine-marquee,
+  .machine-sparkles span,
+  .christmas-spin-button,
+  .machine-status,
+  .winning-payline,
+  .winning-prize {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,460 @@
+
+/* =========================================
+   Lena's Pink Christmas Sweepstakes
+========================================= */
+
+.vault-page {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 105, 180, 0.5);
+
+  background: radial-gradient(
+    ellipse at top,
+    #70234e 0%,
+    #35132f 55%,
+    #241326 100%
+  );
+
+  color: #fff0f8;
+
+  box-shadow:
+    0 0 30px rgba(255, 105, 180, 0.1),
+    inset 0 0 40px rgba(255, 105, 180, 0.04);
+}
+
+/* =========================================
+   Header
+========================================= */
+
+.vault-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+
+  padding: 20px 0 30px;
+}
+
+.vault-heading {
+  text-align: center;
+}
+
+.vault-eyebrow {
+  display: inline-block;
+
+  padding: 6px 16px;
+  margin-bottom: 14px;
+
+  background: #ffcee7;
+  color: #8b225c;
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.vault-heading h2 {
+  margin: 0;
+
+  font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1px;
+
+  color: #ff9fce;
+
+  text-shadow:
+    0 3px 0 #c43782,
+    0 6px 0 #8b225c,
+    0 0 25px rgba(255, 105, 180, 0.4);
+}
+
+.vault-heading h2 span {
+  display: block;
+}
+
+.vault-heading p {
+  margin: 18px 0 0;
+  color: #ffd0e8;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* =========================================
+   Lena's Portrait
+========================================= */
+
+.vault-portrait {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.vault-character {
+  display: block;
+  width: 180px;
+  height: 180px;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 0 2px #ffcee7)
+    drop-shadow(0 0 18px rgba(255, 105, 180, 0.45));
+
+  animation: lena-float 3.5s ease-in-out infinite;
+}
+
+@keyframes lena-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+/* =========================================
+   Peppermint Divider
+========================================= */
+
+.peppermint-divider {
+  height: 6px;
+  margin-bottom: 24px;
+  border-radius: 10px;
+
+  background: repeating-linear-gradient(
+    135deg,
+    #fff0f8 0px,
+    #fff0f8 12px,
+    #ed529f 12px,
+    #ed529f 24px
+  );
+
+  box-shadow: 0 0 12px rgba(255, 105, 180, 0.3);
+}
+
+/* =========================================
+   Prize Summary
+========================================= */
+
+.vault-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+
+  margin-bottom: 28px;
+}
+
+.vault-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  padding: 20px 12px;
+
+  border: 1px solid rgba(255, 157, 203, 0.3);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.vault-stat small {
+  color: #edb2d3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.vault-stat strong {
+  color: #fff0f8;
+  font-size: clamp(24px, 4vw, 38px);
+  font-weight: 900;
+
+  text-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+}
+
+/* =========================================
+   Prize Inputs
+========================================= */
+
+.vault-prize-heading h3 {
+  margin-bottom: 6px;
+  color: #ffb6dc;
+  font-size: 22px;
+}
+
+.vault-prize-heading p {
+  margin-top: 0;
+  color: #e7b5d0;
+}
+
+.vault-page .prizes {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(120px, 1fr)
+  );
+  gap: 16px;
+
+  margin: 20px 0;
+}
+
+.vault-page .prizes label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  color: #ffb6dc;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vault-page .prizes input {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 12px;
+
+  background: #261327;
+  border: 1px solid #a34b80;
+  border-radius: 10px;
+
+  color: #fff0f8;
+  font-size: 20px;
+  font-weight: 700;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.vault-page .prizes input:focus {
+  outline: none;
+  border-color: #ff69b4;
+  box-shadow: 0 0 12px rgba(255, 105, 180, 0.3);
+}
+
+/* =========================================
+   Budget Total
+========================================= */
+
+.vault-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding: 16px;
+  margin: 24px 0;
+
+  background: rgba(255, 105, 180, 0.08);
+  border: 1px dashed rgba(255, 105, 180, 0.5);
+  border-radius: 12px;
+}
+
+.vault-total strong {
+  font-size: 22px;
+}
+
+.vault-total-valid {
+  color: #a5f5c0;
+}
+
+.vault-total-invalid {
+  color: #ff9d9d;
+}
+
+/* =========================================
+   Buttons
+========================================= */
+
+.vault-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vault-page .vault-start {
+  padding: 14px 24px;
+
+  background: linear-gradient(
+    180deg,
+    #ffb6dc,
+    #ec4a9b
+  );
+
+  border: 1px solid #ffc9e6;
+  border-radius: 12px;
+
+  color: #47102e;
+  font-size: 16px;
+  font-weight: 800;
+
+  box-shadow:
+    0 4px 0 #a32165,
+    0 0 20px rgba(255, 105, 180, 0.2);
+
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.vault-page .vault-start:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 6px 0 #a32165,
+    0 0 25px rgba(255, 105, 180, 0.4);
+}
+
+.vault-page .vault-start:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #a32165;
+}
+
+.vault-page .vault-back {
+  border-color: #a34b80;
+  color: #ffb6dc;
+}
+
+/* =========================================
+   Animated Sparkles
+========================================= */
+
+.vault-sparkle {
+  position: absolute;
+  top: 10%;
+  right: 0;
+
+  color: #fff0f8;
+  font-size: 28px;
+  pointer-events: none;
+
+  text-shadow: 0 0 12px #ff69b4;
+
+  animation: vault-twinkle 2.5s ease-in-out infinite;
+}
+
+.vault-sparkle.second {
+  top: auto;
+  right: auto;
+  bottom: 10%;
+  left: 0;
+
+  font-size: 20px;
+  animation-delay: 1.2s;
+}
+
+.vault-decorations {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.vault-decorations span {
+  position: absolute;
+  color: #ffb6dc;
+  font-size: 24px;
+
+  animation: vault-twinkle 4s ease-in-out infinite;
+}
+
+.vault-decorations span:nth-child(1) {
+  top: 4%;
+  left: 8%;
+}
+
+.vault-decorations span:nth-child(2) {
+  top: 15%;
+  right: 6%;
+  animation-delay: 0.7s;
+}
+
+.vault-decorations span:nth-child(3) {
+  top: 30%;
+  left: 3%;
+  animation-delay: 1.4s;
+}
+
+.vault-decorations span:nth-child(4) {
+  top: 5%;
+  right: 24%;
+  animation-delay: 2s;
+}
+
+.vault-decorations span:nth-child(5) {
+  top: 45%;
+  right: 3%;
+  animation-delay: 2.7s;
+}
+
+.vault-decorations span:nth-child(6) {
+  bottom: 5%;
+  right: 8%;
+  animation-delay: 3.2s;
+}
+
+@keyframes vault-twinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* =========================================
+   Responsive Layout
+========================================= */
+
+@media (max-width: 700px) {
+  .vault-page {
+    padding: 18px;
+  }
+
+  .vault-header {
+    gap: 12px;
+  }
+
+  .vault-character {
+    width: 110px;
+    height: 110px;
+  }
+
+  .vault-heading h2 {
+    font-size: 34px;
+  }
+
+  .vault-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .vault-stat {
+    padding: 14px 6px;
+  }
+
+  .vault-stat small {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vault-character,
+  .vault-sparkle,
+  .vault-decorations span {
+    animation: none;
+  }
+}

@@ -1,0 +1,250 @@
+
+.event-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 40px;
+  min-height: 240px;
+}
+
+.event-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* Santa Paul */
+
+.santa-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.santa-image {
+  display: block;
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+
+  filter: drop-shadow(0 0 18px rgba(255, 210, 100, 0.25));
+
+  animation: santa-float 5s ease-in-out infinite;
+}
+
+/* Title layout */
+
+.event-title-container {
+  position: relative;
+  text-align: center;
+}
+
+.event-subtitle {
+  color: #e8d4a3;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.event-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  line-height: 1.05;
+
+  background: linear-gradient(
+    110deg,
+    #996515 0%,
+    #d4a437 20%,
+    #f5d77b 35%,
+    #fff8d6 45%,
+    #ffffff 48%,
+    #f5d77b 52%,
+    #b88628 65%,
+    #e8bf60 85%,
+    #996515 100%
+  );
+
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter:
+    drop-shadow(0 2px 1px #68420a)
+    drop-shadow(0 0 12px rgba(255, 215, 100, 0.25));
+
+  animation: gold-shimmer 6s ease-in-out infinite;
+}
+
+.title-owner {
+  font-size: 28px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.title-merry {
+  font-size: 64px;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+}
+
+.title-main {
+  font-size: 42px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Decorative golden divider */
+
+.title-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+  color: #e8bf60;
+}
+
+.title-decoration span {
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e8bf60,
+    transparent
+  );
+}
+
+/* Magical sparkles */
+
+.title-sparkle {
+  position: absolute;
+  color: #fff2b0;
+  pointer-events: none;
+
+  text-shadow:
+    0 0 8px #ffd700,
+    0 0 16px #ffd700;
+
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.sparkle-one {
+  top: 28%;
+  left: 2%;
+  font-size: 22px;
+}
+
+.sparkle-two {
+  top: 18%;
+  right: 5%;
+  font-size: 18px;
+  animation-delay: 0.8s;
+}
+
+.sparkle-three {
+  bottom: 20%;
+  right: -3%;
+  font-size: 24px;
+  animation-delay: 1.6s;
+}
+
+.sparkle-four {
+  bottom: 10%;
+  left: 12%;
+  font-size: 14px;
+  animation-delay: 2.2s;
+}
+
+/* Sound button */
+
+.sound-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+/* Animations */
+
+@keyframes gold-shimmer {
+  0%, 15% {
+    background-position: 150% center;
+  }
+
+  65%, 100% {
+    background-position: -100% center;
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes santa-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Smaller screens */
+
+@media (max-width: 700px) {
+  .event-header {
+    padding: 30px 12px;
+    min-height: 180px;
+  }
+
+  .event-brand {
+    gap: 12px;
+  }
+
+  .santa-image {
+    width: 100px;
+    height: 100px;
+  }
+
+  .title-owner {
+    font-size: 20px;
+  }
+
+  .title-merry {
+    font-size: 36px;
+    letter-spacing: 3px;
+  }
+
+  .title-main {
+    font-size: 24px;
+  }
+
+  .event-subtitle {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-title,
+  .santa-image,
+  .title-sparkle {
+    animation: none;
+  }
+}

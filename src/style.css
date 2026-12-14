@@ -1,0 +1,489 @@
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(
+    ellipse at top,
+    #214b3b,
+    #091e1b 60%
+  );
+  color: #fff5dc;
+  font: 17px system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px;
+}
+
+/* ========================================
+   HEADER AND TYPOGRAPHY
+======================================== */
+
+header,
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+header {
+  text-align: center;
+  justify-content: center;
+  position: relative;
+}
+
+header button {
+  position: absolute;
+  right: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  color: #ffe09a;
+  margin: 12px 0;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 64px);
+  text-shadow: 0 3px #762d30;
+}
+
+h2 {
+  font-size: 30px;
+}
+
+small {
+  letter-spacing: 3px;
+  color: #e7c681;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+nav span {
+  padding: 8px 14px;
+  border: 1px solid #587064;
+  border-radius: 30px;
+  color: #b7c8bd;
+}
+
+nav .active {
+  background: #b53b42;
+  color: white;
+  border-color: #e9bd68;
+}
+
+/* ========================================
+   PANELS AND LAYOUT
+======================================== */
+
+article {
+  background: #122e29;
+  border: 1px solid #9e814a;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 30px #0003;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 20px;
+}
+
+/* ========================================
+   BUTTONS AND FORM CONTROLS
+======================================== */
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid #b18d4f;
+  border-radius: 9px;
+  background: #244b40;
+  color: #fff5dc;
+  padding: 10px 14px;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.2);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.primary {
+  background: linear-gradient(#bd4549, #872b34);
+  border: 2px solid #e5bd70;
+  font-weight: 800;
+  margin-top: 16px;
+  padding: 13px 24px;
+}
+
+.big {
+  font-size: 24px;
+}
+
+.quiet {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+
+label {
+  display: block;
+  margin: 12px 0;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  background: #091e1b;
+  color: white;
+  border: 1px solid #8d946f;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 6px;
+}
+
+/* ========================================
+   NUMBER SELECTION
+======================================== */
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+  margin: 12px 0;
+}
+
+.numbers button {
+  padding: 8px 0;
+}
+
+.numbers .chosen,
+.chips .hit {
+  background: #f0cc7a;
+  color: #183326;
+  font-weight: bold;
+}
+
+/* ========================================
+   TICKETS AND NUMBER CHIPS
+======================================== */
+
+.ticket {
+  padding: 12px 0;
+  border-bottom: 1px solid #496255;
+}
+
+.ticket > .quiet {
+  float: right;
+}
+
+.chips {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.chips span {
+  background: #244b40;
+  border: 1px solid #587064;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+.prizes,
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(140px, 1fr)
+  );
+  gap: 12px;
+}
+
+.tickets {
+  margin-top: 16px;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(280px, 1fr)
+  );
+}
+
+.tickets article {
+  padding: 14px;
+}
+
+.close {
+  border: 2px solid #ffcf63;
+  box-shadow: 0 0 18px #ffcf6344;
+}
+
+/* ========================================
+   GAME CONTAINERS
+======================================== */
+
+.machine,
+.power {
+  text-align: center;
+  background: radial-gradient(
+    ellipse at top,
+    #702d36,
+    #2a1420
+  );
+  position: relative;
+}
+
+/* ========================================
+   SLOT MACHINE
+======================================== */
+
+.reels {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: linear-gradient(
+    120deg,
+    #e9c478,
+    #9a692b,
+    #f7df9a
+  );
+  border-radius: 14px;
+  position: relative;
+}
+
+.reels:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px dashed #b1373d;
+  pointer-events: none;
+}
+
+.window {
+  flex: 1;
+  overflow: hidden;
+  height: 210px;
+  background: #fff1d5;
+  border-radius: 8px;
+  position: relative;
+}
+
+.window:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    #33210e77,
+    transparent 32%,
+    transparent 68%,
+    #33210e77
+  );
+  pointer-events: none;
+}
+
+.symbol {
+  height: 70px;
+  display: grid;
+  place-items: center;
+  font-size: 46px;
+}
+
+.spinning {
+  animation: spin var(--duration)
+    cubic-bezier(0.12, 0.55, 0.22, 1) forwards;
+}
+
+@keyframes spin {
+  to {
+    transform: translateY(var(--distance));
+  }
+}
+
+.paytable > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  border-bottom: 1px solid #496255;
+}
+
+/* ========================================
+   POWERBALL
+======================================== */
+
+.jackpot {
+  font: bold clamp(40px, 7vw, 80px) Georgia;
+  color: #ffdb82;
+  text-shadow: 0 3px #8b5429;
+}
+
+.draw-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  margin: 16px;
+}
+
+.cage {
+  width: 150px;
+  height: 150px;
+  border: 5px double #d7b575;
+  border-radius: 50%;
+  position: relative;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 20px,
+    #d7b57533 21px 23px
+  );
+}
+
+.cage span {
+  position: absolute;
+  left: calc(50% - 14px);
+  top: calc(50% - 14px);
+  width: 28px;
+  height: 28px;
+  background: #f4e5c7;
+  color: #732d34;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  transform:
+    rotate(calc(var(--i) * 40deg))
+    translateY(-48px)
+    rotate(calc(var(--i) * -40deg));
+}
+
+.rolling {
+  animation: roll 0.45s linear infinite;
+}
+
+@keyframes roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ball {
+  width: 105px;
+  height: 105px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    white,
+    #e3c27b
+  );
+  color: #792d34;
+  font: bold 48px Georgia;
+  box-shadow: 0 5px 15px #0005;
+}
+
+.drawn {
+  justify-content: center;
+}
+
+/* ========================================
+   ERROR MESSAGES
+======================================== */
+
+.error {
+  background: #852f38;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+  margin-top: 25px;
+  color: #b7c8bd;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ========================================
+   EXPANDABLE DETAILS
+======================================== */
+
+details {
+  margin: 16px 0;
+}
+
+summary {
+  cursor: pointer;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 760px) {
+  main {
+    padding: 12px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  article {
+    padding: 15px;
+  }
+
+  .numbers {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  header button {
+    position: static;
+  }
+
+  .symbol {
+    font-size: 35px;
+  }
+}
